@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff5f9e, #ff8fab);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.yes {
+    background: white;
+    color: #ff4081;
+    font-size: 1.4rem;
+}
+
+.no {
+    background: rgba(255,255,255,0.3);
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💕</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesClick()">Yes 💖</button>
+        <button class="no" onclick="noClick()">No 😢</button>
+    </div>
+</div>
+
+<script>
+let messages = [
+    "Are you sure? 🥺",
+    "Think again 😭",
+    "I’ll be sad 💔",
+    "Don’t break my heart 🥹",
+    "Last chance 😭"
+];
+
+let index = 0;
+
+function noClick() {
+    const noBtn = document.querySelector('.no');
+    const yesBtn = document.querySelector('.yes');
+
+    noBtn.innerText = messages[index];
+    index = (index + 1) % messages.length;
+
+    let size = parseFloat(getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (size * 1.25) + "px";
+}
+
+function yesClick() {
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            background:linear-gradient(135deg,#ff5f9e,#ff8fab);
+            color:white;
+            text-align:center;
+        ">
+            <h1 style="font-size:2.5rem;">Yaaay! 😍💖</h1>
+            <p>You just made my day ❤️</p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
